@@ -156,6 +156,14 @@
   }
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
 </style>
+<style>
+  .hero{position:relative;}
+  header.hero{padding-top:68px;}
+  .subj-jump{position:absolute; top:12px; right:0; width:160px; height:40px; padding:0 36px 0 16px; border-radius:999px; border:1px solid var(--border);
+    background:#1a1820 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0a3a3' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+    color:var(--text); font:inherit; font-size:16px; -webkit-appearance:none; appearance:none; cursor:pointer;}
+  .subject{scroll-margin-top:72px;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -633,5 +641,24 @@
 })();
 </script>
 <script src="assets/promo.js?v=7"></script>
+<script>
+/* Список предметов собирается сам из заголовков разделов */
+(function(){
+  var hero = document.querySelector('header.hero');
+  var list = [].slice.call(document.querySelectorAll('section.subject:not(.promo-block)')).filter(function(s){ return s.querySelector('h2'); });
+  var sel = document.createElement('select');
+  sel.className = 'subj-jump'; sel.setAttribute('aria-label', 'Перейти к предмету');
+  sel.add(new Option('Предметы', ''));
+  list.forEach(function(s, i){ sel.add(new Option(s.querySelector('h2').textContent.trim(), i)); });
+  sel.addEventListener('change', function(){
+    var s = list[sel.value];
+    sel.value = '';
+    if(!s) return;
+    if(s.hidden){ var all = document.querySelector('.filters button'); if(all) all.click(); }
+    s.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  hero.appendChild(sel);
+})();
+</script>
 </body>
 </html>
