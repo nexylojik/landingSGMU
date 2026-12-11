@@ -158,11 +158,12 @@
 </style>
 <style>
   .hero{position:relative;}
-  header.hero{padding-top:68px;}
-  .subj-jump{position:absolute; top:12px; right:0; width:160px; height:40px; padding:0 36px 0 16px; border-radius:999px; border:1px solid var(--border);
+  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;}
+  .hero-top > :first-child{margin:0;}
+  .subj-jump{flex:none; width:136px; height:32px; padding:0 30px 0 14px; border-radius:999px; border:1px solid var(--border);
     background:#1a1820 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0a3a3' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
     color:var(--text); font:inherit; font-size:16px; -webkit-appearance:none; appearance:none; cursor:pointer;}
-  .subject{scroll-margin-top:72px;}
+  .subject{scroll-margin-top:16px;}
 </style>
 </head>
 <body>
@@ -189,12 +190,6 @@
     <span class="tgb-btn">Подписаться <span aria-hidden="true">→</span></span>
   </a>
 
-  <nav class="filters" aria-label="Фильтр">
-    <button class="chip" data-f="all" aria-pressed="true">Все</button>
-    <button class="chip" data-f="trainer" aria-pressed="false">Тренажёры тестов</button>
-    <button class="chip" data-f="atlas" aria-pressed="false">Препараты и ТЭМ</button>
-    <button class="chip" data-f="notes" aria-pressed="false">Ответы и конспекты</button>
-  </nav>
 
   <!-- ============ ГИСТОЛОГИЯ ============ -->
   <section class="subject">
@@ -628,18 +623,6 @@
   </footer>
 </div>
 
-<script>
-(function(){
-  var chips = document.querySelectorAll('.chip');
-  function apply(f){
-    chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.f === f)); });
-    document.querySelectorAll('.card').forEach(function(c){ c.hidden = f !== 'all' && c.dataset.kind !== f && c.dataset.kind !== 'promo'; /* реклама видна при любом фильтре */ });
-    document.querySelectorAll('.topic').forEach(function(t){ t.hidden = !t.querySelector('.card:not([hidden])'); });
-    document.querySelectorAll('.subject').forEach(function(s){ s.hidden = !s.querySelector('.topic:not([hidden])'); });
-  }
-  chips.forEach(function(c){ c.addEventListener('click', function(){ apply(c.dataset.f); }); });
-})();
-</script>
 <script src="assets/promo.js?v=7"></script>
 <script>
 /* Список предметов собирается сам из заголовков разделов */
@@ -654,10 +637,12 @@
     var s = list[sel.value];
     sel.value = '';
     if(!s) return;
-    if(s.hidden){ var all = document.querySelector('.filters button'); if(all) all.click(); }
     s.scrollIntoView({behavior:'smooth', block:'start'});
   });
-  hero.appendChild(sel);
+  var label = hero.firstElementChild, row = document.createElement('div');
+  row.className = 'hero-top';
+  hero.insertBefore(row, label);
+  row.append(label, sel);
 })();
 </script>
 </body>
